@@ -21,7 +21,7 @@ RUN printf 'VITE_CHAT_API_URL=%s\nVITE_TURNSTILE_SITE_KEY=%s\n' \
       "$VITE_CHAT_API_URL" "$VITE_TURNSTILE_SITE_KEY" > .env.production && \
     npm run build
 
-FROM nginx:1.30-alpine AS runner
+FROM nginx:1.31-alpine AS runner
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=builder /app/dist /usr/share/nginx/html
 
