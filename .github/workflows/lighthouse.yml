@@ -8,7 +8,7 @@ on:
         required: false
         default: 'https://leoferolive.com.br'
   schedule:
-    - cron: '0 12 * * 1'  # Monday 12:00 UTC weekly
+    - cron: '0 12 * * 1' # Monday 12:00 UTC weekly
 
 concurrency:
   group: lighthouse
@@ -41,7 +41,7 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '24'
 
       - name: Run Lighthouse — ${{ matrix.config.name }}
         uses: treosh/lighthouse-ci-action@v12

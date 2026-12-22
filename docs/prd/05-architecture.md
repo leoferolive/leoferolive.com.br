@@ -18,7 +18,7 @@
 
 ### Build & Deploy
 - Build estático: `vite build` → `dist/`.
-- Imagem Docker multi-stage: builder Node 20 + final `nginx:1.27-alpine`.
+- Imagem Docker multi-stage: builder Node 24 + final `nginx:1.30-alpine`.
 - Tamanho final ≤ 30 MB.
 - Raw K8s YAML em `k8s/{prod,dev}/` (`Deployment` + `Service` + `Ingress` padrão); ingress class traefik com annotation `traefik.ingress.kubernetes.io/router.entrypoints: web`.
 - GitHub Actions (runner GitHub-hosted, amd64): build → push GHCR → `kubectl apply` via Tailscale (VPN efêmera no runner) até a API do K3s no servidor.
@@ -74,14 +74,14 @@ leoferolive-portfolio/
 ## 3. Dockerfile (referência)
 
 ```dockerfile
-FROM node:20-alpine AS builder
+FROM node:24-alpine AS builder
 WORKDIR /app
 COPY package*.json ./
 RUN npm ci
 COPY . .
 RUN npm run build
 
-FROM nginx:1.27-alpine AS runner
+FROM nginx:1.30-alpine AS runner
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=builder /app/dist /usr/share/nginx/html
 

@@ -17,6 +17,33 @@ describe('swapLangPath', () => {
   it('arquitetura: en → pt mapeia para /arquitetura', () => {
     expect(swapLangPath('/en/architecture', '', 'pt')).toBe('/arquitetura');
   });
+
+  it('nunca devolve URL protocol-relative com várias barras (open redirect)', () => {
+    for (const target of ['pt', 'en'] as const) {
+      for (const path of [
+        '/en//evil.com',
+        '/en///evil.com',
+        '//evil.com',
+        '///evil.com/x',
+        '/en/\\evil.com',
+        '/\\evil.com',
+        '/en\\/evil.com',
+        '/en/\\/evil.com',
+      ]) {
+        const out = swapLangPath(path, '', target);
+        expect(out, `${path} -> ${target}`).toMatch(/^\/(?![/\\])/);
+        expect(out).not.toContain('\\');
+        expect(out).not.toContain('//');
+      }
+    }
+  });
+  it('normaliza /en//evil.com para caminho interno', () => {
+    expect(swapLangPath('/en//evil.com', '', 'pt')).toBe('/evil.com');
+    expect(swapLangPath('/en//evil.com', '', 'en')).toBe('/en/evil.com');
+  });
+  it('só remove o prefixo /en como segmento inteiro', () => {
+    expect(swapLangPath('/english', '', 'en')).toBe('/en/english');
+  });
 });
 
 describe('langFromPath', () => {
