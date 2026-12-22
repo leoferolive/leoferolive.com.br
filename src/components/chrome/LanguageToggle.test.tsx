@@ -23,4 +23,20 @@ describe('LanguageToggle', () => {
     await user.click(screen.getByRole('button', { name: /Trocar idioma/i }));
     expect(screen.getByTestId('loc')).toHaveTextContent('/en');
   });
+
+  it('não navega para URL protocol-relative a partir de /en//evil.com', async () => {
+    const user = userEvent.setup();
+    render(
+      <MemoryRouter initialEntries={['/en//evil.com']}>
+        <I18nProvider lang="en">
+          <LanguageToggle />
+          <LocationProbe />
+        </I18nProvider>
+      </MemoryRouter>,
+    );
+    await user.click(screen.getByRole('button'));
+    const path = screen.getByTestId('loc').textContent ?? '';
+    expect(path.startsWith('//')).toBe(false);
+    expect(path).toBe('/evil.com');
+  });
 });

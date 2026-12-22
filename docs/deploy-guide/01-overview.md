@@ -16,7 +16,7 @@ User → HTTPS → Cloudflare Edge → Cloudflare Tunnel
 | Componente | Onde |
 |---|---|
 | Source code | `src/`, build via `npm run build` → `dist/` |
-| Container | `Dockerfile` multi-stage Node + nginx (`nginx:1.27-alpine`) |
+| Container | `Dockerfile` multi-stage Node + nginx (`nginx:1.30-alpine`) |
 | Manifests | `k8s/prod/` e `k8s/dev/` (raw YAML, no Helm) |
 | Registry | GHCR (`ghcr.io/leoferolive/leoferolive-com-br`) |
 | Cluster | K3s no servidor (amd64) |
